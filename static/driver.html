@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masar driver</title><meta name="theme-color" content="#0b4ea2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4ea2'/%3E%3Crect x='6' y='9' width='20' height='13' rx='3' fill='%23ffc52e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/vendor/leaflet.css"><link rel="stylesheet" href="/static/style.css"></head><body>
+<main class="frame">
+ <div class="map"><div id="map"></div></div>
+ <div class="panel stack">
+  <header class="brand"><h1>Driver</h1><button class="link small" id="out" hidden>End shift</button></header>
+  <form id="enter" class="stack">
+   <div><label for="bus">Your bus</label><select id="bus"></select></div>
+   <div><label for="stop">Where the bus is parked now</label><select id="stop"></select></div>
+   <div><label for="pin">Driver PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" required></div>
+   <p class="error" id="enterError" role="alert"></p>
+   <button class="btn">Start shift</button>
+  </form>
+  <div id="shift" class="stack" hidden>
+   <div class="sign"><div><p id="lead"></p><div class="row"><p class="big" id="big" aria-live="polite"></p><p class="num" id="load"></p></div></div></div>
+   <p class="error" id="error" role="alert"></p>
+   <div id="riders" class="stack"></div>
+   <button class="btn go" id="act"></button>
+   <h2 id="nextTitle">Next stops</h2><ol class="strip" id="strip"></ol>
+   <p class="mute small" id="gps"></p>
+  </div>
+ </div>
+</main>
+<script src="/static/vendor/leaflet.js"></script><script src="/static/common.js"></script><script src="/static/driver.js"></script></body></html>

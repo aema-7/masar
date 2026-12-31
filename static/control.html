@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masar control room</title><meta name="theme-color" content="#0b4ea2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4ea2'/%3E%3Crect x='6' y='9' width='20' height='13' rx='3' fill='%23ffc52e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/vendor/leaflet.css"><link rel="stylesheet" href="/static/style.css"></head><body>
+<main class="frame control">
+ <div class="map"><div id="map"></div><div class="lozenge" id="mapNote"></div></div>
+ <div class="panel stack">
+  <header class="brand"><h1>Control room</h1><span class="mute small" id="campus"></span></header>
+  <form id="enter" class="stack"><div><label for="pin">Control PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" required></div>
+   <p class="error" id="enterError" role="alert"></p><button class="btn">Open control room</button></form>
+  <div id="room" class="stack" hidden>
+   <p class="error" id="error" role="alert"></p>
+   <table class="num"><thead><tr id="head"></tr></thead><tbody id="stats"></tbody></table>
+   <div id="busInfo" hidden><div class="brand"><h2 id="busTitle"></h2><button class="link small" id="busClose">Close</button></div><ol class="strip" id="busStrip" style="margin-top:12px"></ol></div>
+   <section class="stack" id="sim"><h2>Simulation</h2>
+    <div class="field" id="fields"></div><button class="btn" id="apply">Apply</button>
+    <div><label id="speedLabel">Clock speed</label><div class="seg" id="speed" role="group" aria-labelledby="speedLabel"></div></div>
+   </section>
+   <section class="stack"><h2>Compare with the fixed lines</h2><p class="small mute">Sends the same random riders through both systems, using the travel times shown on the map.</p>
+    <form id="compare" class="stack">
+     <div class="seg" id="cService"></div>
+     <div class="field" style="grid-template-columns:1fr 96px">
+      <label for="cRate">Riders per hour</label><input type="number" id="cRate" min="20" max="1200" required>
+      <label for="cFixed">Buses on fixed lines</label><input type="number" id="cFixed" min="1" max="80" required>
+      <label for="cDemand">Buses on request</label><input type="number" id="cDemand" min="1" max="80" required></div>
+     <label style="display:flex;gap:10px;align-items:center;color:inherit"><input type="checkbox" id="cRush" style="width:20px;height:20px"> Class-change rush: everyone asks in the first 10 minutes of the hour</label>
+     <p class="error" id="cError" role="alert"></p><button class="btn" id="cRun">Run comparison</button></form>
+    <div id="result" class="stack" aria-live="polite" hidden></div>
+   </section>
+  </div>
+ </div>
+</main>
+<script src="/static/vendor/leaflet.js"></script><script src="/static/common.js"></script><script src="/static/control.js"></script></body></html>
